@@ -1,0 +1,49 @@
+= NextCP/2
+
+This is a web-based UPnP control point.
+
+= Motivation
+
+Most control point applications run on a single device. There is no access to the control point function from different devices at the same time (i.e. from a tablet and a computer device in your living room).
+
+= Screenshots
+
+== Content Directory Browsing
+
+== Content Directory Browsing
+
+
+= Features
+
+== Implemented
+
+- Browse Content Directory Server
+- Playlists
+  - Support for OpenHome Playlist
+  - Internal playlist support for plain UPnP Media Renderer
+- Radio
+  - Support for OpenHome radio service
+  - Internal radio streams
+
+== Missing
+
+- Search Content Directory Server
+
+= Compatibility
+
+== Media Server 
+
+This software has been tested with 
+
+- Serviio : https://serviio.org/
+- Minimserver : https://minimserver.com/
+
+== Media Renderer
+
+=== Software
+
+- Mediaplayer : http://petemanchester.github.io/MediaPlayer/
+
+=== Hardware (UPnP)
+
+- Naim Mu-So (Playlist support)
