@@ -1,0 +1,2 @@
+Configuration properties of `nextcp2Config.json`:
+
