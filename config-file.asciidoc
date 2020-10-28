@@ -1,2 +1,289 @@
-Configuration properties of `nextcp2Config.json`:
+= Configuration
 
+== The Configuration File
+
+nextCP/2 reads its configuration from a text file in JSON format. 
+
+Each line in the configuration file contains a setting name and its value. A value might be a single value or some complex configuration.
+
+
+=== Listening TCP/IP port
+
+HTTP listening port of the application.
+
+[%header,cols=2*] 
+|===
+|Parameter
+|Value
+
+|embeddedServerPort
+| unused and valid TCP/IP port 
+|===
+
+Example:
+```json
+{
+  "embeddedServerPort" : 8085
+}
+```
+
+=== Device driver library path
+
+Directory where device driver will be searched for.
+
+[%header,cols=2*] 
+|===
+|Parameter
+|Value
+
+|libraryPath
+| valid directory path
+|===
+
+Example:
+```json
+{
+  "libraryPath" : "/opt/nextcp2/lib"
+}
+```
+
+=== Logging file
+
+Logging is configurable by a log4j2 config file.
+
+[%header,cols=2*] 
+|===
+|Parameter
+|Value
+
+|log4jConfigFile
+| path to a log4j2 config file
+|===
+
+Example:
+```json
+{
+  "log4jConfigFile" : "/etc/nextcp2/log4j2.xml"
+}
+```
+
+=== Logging time format
+
+Logging time format. See log4j2 documentation for more information.
+
+[%header,cols=2*] 
+|===
+|Parameter
+|Value
+
+|loggingDateTimeFormat
+| date-time logging format
+|===
+
+Example:
+```json
+{
+  "loggingDateTimeFormat" : "/etc/nextcp2/log4j2.xml"
+}
+```
+
+
+=== Media-renderer-device
+
+This is a list of discovered media renderer devices. This configuration is usually edited by the UI in the settings section.
+
+[%header,cols=2*] 
+|===
+|Parameter
+|Value
+
+| ratingSupport
+| complex type. Format see example
+|===
+
+[%header,cols=2*] 
+|===
+|Parameter
+|Value
+
+| musicRootPath
+| path to music library
+| databaseFilename
+| path to rating db
+| supportedFileTypes
+| file types to scan
+|===
+
+
+Example:
+```json
+{
+ "ratingSupport" : {
+    "musicRootPath" : "/cargo/music",
+    "databaseFilename" : "/opt/nextcp2/data/rating_db",
+    "supportedFileTypes" : "flac, mp3, wav, m4a"
+  }
+}
+```
+
+
+
+
+
+
+=== SSE emitter timeout
+
+Server-sent-events emitter timeout.
+
+[%header,cols=2*] 
+|===
+|Parameter
+|Value
+
+|sseEmitterTimeout
+| SSE emitter timeout in seconds
+|===
+
+Example:
+```json
+{
+  "sseEmitterTimeout" : 180000
+}
+```
+
+=== Client configuration
+
+Client configurations can be saved and read by a given name. By now, the configuration defines a default media renderer and a default media server. This configuration is usually edited by the UI in the settings section.
+
+[%header,cols=2*] 
+|===
+|Parameter
+|Value
+
+| clientConfig
+| complex type. Format see example
+|===
+
+
+Example:
+```json
+{
+"clientConfig" : [ {
+    "uuid" : "41fee43b-a902-38b7-a0c7-cc194548535e",
+    "clientName" : "Living room",
+    "defaultMediaServer" : {
+      "udn" : "659477b4-434f-412f-852e-95638560f77b",
+      "friendlyName" : "Music library"
+    },
+    "defaultMediaRenderer" : {
+      "udn" : "5F6C2E34-AC59-55BB-4840-E649100A2E2A",
+      "friendlyName" : "Denon X3300"
+    }
+  } ]
+}
+```
+
+=== Radio stations
+
+Online resources - usually radio stations - can be configured. They are independent of OpenHome radio stations which are configured by the OpenHome device.
+
+[%header,cols=2*] 
+|===
+|Parameter
+|Value
+
+| radioStation
+| complex type. Format see example
+|===
+
+
+Example:
+```json
+{
+ "radioStation" : [ {
+    "id" : null,
+    "stationName" : "FFN",
+    "resourceUrl" : "http://player.ffn.de/ffnstream.mp3",
+    "artworkUrl" : "https://upload.wikimedia.org/wikipedia/commons/4/42/Ffn_Logo_2015.png"
+  } ]
+}
+```
+
+=== Media-renderer-device
+
+This is a list of discovered media renderer devices. This configuration is usually edited by the UI in the settings section.
+
+[%header,cols=2*] 
+|===
+|Parameter
+|Value
+
+| rendererDevices
+| complex type. Format see example
+|===
+
+
+Example:
+```json
+{
+  "rendererDevices" : [ {
+    "mediaRenderer" : {
+      "udn" : "554637B3-ED59-7693-4530-E8877F0A2E2A",
+      "friendlyName" : "kitchen box"
+    },
+    "ip" : "192.168.112.21",
+    "displayString" : "Naim Audio Ltd. Mu-so Qb",
+    "active" : true,
+    "hasOpenHomeDeviceDriver" : false,
+    "deviceDriverType" : "",
+    "connectionString" : ""
+  } ]
+}
+```
+
+
+=== Generate UPnP code for discovered services
+
+If set to true, Java access code for calling discovered UPnP services using the cling-library are generated. Generated classes include:
+
+ - UPnP service access
+ - DTO input-objects
+ - DTO output-objects
+ - event subscription
+ - event listener
+
+[%header,cols=2*] 
+|===
+|Parameter
+|Value
+
+|generateUpnpCode
+|TRUE \| FALSE
+|===
+
+Example:
+```json
+{
+  "generateUpnpCode" : false,
+}
+```
+
+=== root directory for code generation
+
+Define the path, where to generate code. This typically points to the nextcp2-modelgen module java source directory.
+
+[%header,cols=2*] 
+|===
+|Parameter
+|Value
+
+|generateUpnpCodePath
+| valid directory path
+|===
+
+Example:
+```json
+{
+  "generateUpnpCodePath" : "/usr/src/nextcp2/backend/nextcp2-modelgen/src/main/java/"
+}
+```
