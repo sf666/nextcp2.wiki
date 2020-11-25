@@ -101,6 +101,8 @@ This section configures the local file indexer. If `isActive` is set to true, th
 | complex type. Format see example
 |===
 
+*Child Elements*
+
 [%header,cols=2*] 
 |===
 |Parameter
