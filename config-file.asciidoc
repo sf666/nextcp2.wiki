@@ -132,6 +132,91 @@ Example:
 ```
 
 
+=== MusicBrainz Support
+
+This section configures the MusicBrainz rating and tag support. Create an account on https://musicbrainz.org/[MusicBrainz] and use the same credentials here. Right now, TrackID user rating can be stored in this backend.
+
+[%header,cols=2*] 
+|===
+|Parameter
+|Value
+
+| musicbrainzSupport
+| complex type. Format see example
+|===
+
+*Child Elements*
+
+[%header,cols=2*] 
+|===
+|Parameter
+|Value
+
+| isActive
+| true: activates this module, false: disables this module
+| username
+| username to login to musicbrainz.org
+| password
+| password used to login to musicbrainz.org
+|===
+
+
+Example:
+```json
+{
+  "musicbrainzSupport" : {
+    "isActive" : false,
+    "username" : "USER",
+    "password" : "PASS"
+  }
+}
+```
+
+
+=== Rating Configuration
+
+Configure, how star rating will be used.
+
+[%header,cols=2*] 
+|===
+|Parameter
+|Value
+
+| ratingStrategy
+| complex type. Format see example
+|===
+
+*Child Elements*
+
+[%header,cols=2*] 
+|===
+|Parameter
+|Value
+
+| updateMusicBrainzRating
+| `true` : star rating will be submitted to MusicBrainz as user rating if `musicbrainzSupport -> isActive` is set to true. `false`: no update will be done
+| updateLocalFileRating
+| `true` : star rating will be stored in the song file if indexed by the localIndexerSupport module. `false`: no update will be done
+| syncRatings
+| `true` : star rating will be synced between all star rating backends. `false`: No sync will be done
+| collisionStrategy
+| In case of a sync collision define, which rating backend will be the master. `NONE` : in case of a collision, do nothing. `MB` : MusicBrainz star rating will overwrite other backends. `FILE` : Song file rating tag will overwrite other backends.
+|===
+
+
+Example:
+```json
+{
+  "ratingStrategy" : {
+    "updateMusicBrainzRating" : true,
+    "updateLocalFileRating" : true,
+    "syncRatings" : true,
+    "collisionStrategy" : "FILE"
+  }
+}
+```
+
+
 === SSE emitter timeout
 
 Server-sent-events emitter timeout.
