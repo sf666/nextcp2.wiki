@@ -295,39 +295,6 @@ Example:
 }
 ```
 
-=== Media-renderer-device
-
-This is a list of discovered media renderer devices. This configuration is usually edited by the UI in the settings section.
-
-[%header,cols=2*] 
-|===
-|Parameter
-|Value
-
-| rendererDevices
-| complex type. Format see example
-|===
-
-
-Example:
-```json
-{
-  "rendererDevices" : [ {
-    "mediaRenderer" : {
-      "udn" : "554637B3-ED59-7693-4530-E8877F0A2E2A",
-      "friendlyName" : "kitchen box"
-    },
-    "ip" : "192.168.112.21",
-    "displayString" : "Naim Audio Ltd. Mu-so Qb",
-    "active" : true,
-    "hasOpenHomeDeviceDriver" : false,
-    "deviceDriverType" : "",
-    "connectionString" : ""
-  } ]
-}
-```
-
-
 === Generate UPnP code for discovered services
 
 If set to true, Java access code for calling discovered UPnP services using the cling-library are generated. Generated classes include:
