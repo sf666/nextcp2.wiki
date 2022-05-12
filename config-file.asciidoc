@@ -88,49 +88,6 @@ Example:
 ```
 
 
-=== Local file indexer
-
-This section configures the local file indexer. If `isActive` is set to true, the given `musicRootPath` will be indexed. Song files should be tagged beforehand by an external application like Songkong or MusicBrainz Picard so that the song files contain a MusicBrainz TrackID. Songs with a MusicBrainz TrackID can be clearly identified and then receive star ratings or be used in playlists handled by this control point.
-
-[%header,cols=2*] 
-|===
-|Parameter
-|Value
-
-| localIndexerSupport
-| complex type. Format see example
-|===
-
-*Child Elements*
-
-[%header,cols=2*] 
-|===
-|Parameter
-|Value
-
-| isActive
-| true: activates this module, false: disables this module
-| musicRootPath
-| path to music library
-| databaseFilename
-| path to rating db
-| supportedFileTypes
-| file types to scan
-|===
-
-
-Example:
-```json
-{
- "localIndexerSupport" : {
-    "isActive" : true,
-    "musicRootPath" : "/opt/music",
-    "databaseFilename" : "/opt/nextcp2/data/rating_db",
-    "supportedFileTypes" : "flac, mp3, wav, m4a"
-  }
-}
-```
-
 
 === MusicBrainz Support
 
