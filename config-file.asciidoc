@@ -151,37 +151,6 @@ Example:
 }
 ```
 
-=== Client configuration
-
-Client configurations can be saved and read by a given name. By now, the configuration defines a default media renderer and a default media server. This configuration is usually edited by the UI in the settings section.
-
-[%header,cols=2*] 
-|===
-|Parameter
-|Value
-
-| clientConfig
-| complex type. Format see example
-|===
-
-
-Example:
-```json
-{
-"clientConfig" : [ {
-    "uuid" : "41fee43b-a902-38b7-a0c7-cc194548535e",
-    "clientName" : "Living room",
-    "defaultMediaServer" : {
-      "udn" : "659477b4-434f-412f-852e-95638560f77b",
-      "friendlyName" : "Music library"
-    },
-    "defaultMediaRenderer" : {
-      "udn" : "5F6C2E34-AC59-55BB-4840-E649100A2E2A",
-      "friendlyName" : "Denon X3300"
-    }
-  } ]
-}
-```
 
 === Radio stations
 
