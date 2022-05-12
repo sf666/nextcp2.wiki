@@ -130,49 +130,6 @@ Example:
 ```
 
 
-=== Rating Configuration
-
-Configure, how star rating will be used.
-
-[%header,cols=2*] 
-|===
-|Parameter
-|Value
-
-| ratingStrategy
-| complex type. Format see example
-|===
-
-*Child Elements*
-
-[%header,cols=2*] 
-|===
-|Parameter
-|Value
-
-| updateMusicBrainzRating
-| `true` : star rating will be submitted to MusicBrainz as user rating if `musicbrainzSupport -> isActive` is set to true. `false`: no update will be done
-| updateLocalFileRating
-| `true` : star rating will be stored in the song file if indexed by the localIndexerSupport module. `false`: no update will be done
-| syncRatings
-| `true` : star rating will be synced between all star rating backends. `false`: No sync will be done
-| collisionStrategy
-| In case of a sync collision define, which rating backend will be the master. `NONE` : in case of a collision, do nothing. `MB` : MusicBrainz star rating will overwrite other backends. `FILE` : Song file rating tag will overwrite other backends.
-|===
-
-
-Example:
-```json
-{
-  "ratingStrategy" : {
-    "updateMusicBrainzRating" : true,
-    "updateLocalFileRating" : true,
-    "syncRatings" : true,
-    "collisionStrategy" : "FILE"
-  }
-}
-```
-
 
 === SSE emitter timeout
 
